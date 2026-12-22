@@ -17,22 +17,29 @@ public class NbGuesser {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int nombreMystere = (int) (Math.random() * 100) + 1;
-
+        int proposition = 0;
+        int tentatives = 0;
        
         System.out.println("Trouver un nombre entre 1 et 100.");
 
-        System.out.println("Nombre mystère (test) : " + nombreMystere);
-        System.out.print("Entrez un nombre entre 1 et 100 : ");
-        int proposition = scanner.nextInt();
+        
+        while (proposition != nombreMystere) {
 
-        System.out.println("Vous avez proposé : " + proposition);
+        System.out.print("Entrez un nombre : ");
+        proposition = scanner.nextInt();
+
+        tentatives++;
+
         if (proposition < nombreMystere) {
-        System.out.println("C'est plus !");
+            System.out.println("C'est plus !");
         } else if (proposition > nombreMystere) {
-        System.out.println("C'est moins !");
+            System.out.println("C'est moins !");
         } else {
-        System.out.println("Bravo !");
+            System.out.println("Bravo !");
+            System.out.println("Nombre de tentatives : " + tentatives);
         }
+    }
+
 
         scanner.close();
 
