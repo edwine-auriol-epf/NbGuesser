@@ -26,6 +26,13 @@ public class NbGuesser {
         int proposition = scanner.nextInt();
 
         System.out.println("Vous avez proposé : " + proposition);
+        if (proposition < nombreMystere) {
+        System.out.println("C'est plus !");
+        } else if (proposition > nombreMystere) {
+        System.out.println("C'est moins !");
+        } else {
+        System.out.println("Bravo !");
+        }
 
         scanner.close();
 
